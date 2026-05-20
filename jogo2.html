@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo dos Pictogramas</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1{
+      color: #333;
+    }
+
+    #pontuacao{
+      font-size: 24px;
+      margin: 20px;
+      color: green;
+      font-weight: bold;
+    }
+
+    .container{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .imagem-area, .nome-area{
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+      min-height: 120px;
+    }
+
+    .imagem{
+      width: 90px;
+      cursor: grab;
+      border: 3px solid #4a90e2;
+      border-radius: 10px;
+      padding: 5px;
+      background: #fff;
+    }
+
+    .dropzone{
+      border: 3px dashed #999;
+      border-radius: 10px;
+      padding: 20px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      background: #fafafa;
+    }
+
+    .correto{
+      background-color: #b7ffb7;
+      border-color: green;
+    }
+
+    .errado{
+      background-color: #ffb7b7;
+      border-color: red;
+    }
+
+    button{
+      margin-top: 25px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #28a745;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover{
+      background: #218838;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Jogo dos Pictogramas</h1>
+
+  <div id="pontuacao">Pontuação: 0</div>
+
+  <div class="container" id="jogo"></div>
+
+  <button onclick="reiniciarJogo()">Novo Jogo</button>
+  <br><br>
+  <button onclick="window.location.href='index.html'">
+    Voltar para Index
+  </button>
+
+<script>
+
+const pictogramas = [
+  {nome:"Homem", img:"img (1).png"},
+  {nome:"Bíblia", img:"img (2).png"},
+  {nome:"Mandamentos", img:"img (3).png"},
+  {nome:"Portão", img:"img (4).png"},
+  {nome:"Púlpito", img:"img (5).png"},
+  {nome:"Pastor", img:"img (6).png"},
+  {nome:"Pessoa", img:"img (7).png"},
+  {nome:"Batismo", img:"img (8).png"},
+  {nome:"Cálice", img:"img (9).png"},
+  {nome:"Proibido", img:"img (10).png"},
+  {nome:"Papa", img:"img (11).png"},
+  {nome:"Pergaminho", img:"img (12).png"},
+  {nome:"Igreja", img:"img (13).png"},
+  {nome:"Livro", img:"img (14).png"},
+  {nome:"Comunidade", img:"img (15).png"},
+  {nome:"Oração", img:"img (16).png"},
+  {nome:"Coração", img:"img (17).png"},
+  {nome:"Escudo", img:"img (18).png"},
+  {nome:"Templo", img:"img (19).png"},
+  {nome:"Castelo", img:"img (20).png"},
+  {nome:"Coroa", img:"img (21).png"},
+  {nome:"Pregador", img:"img (22).png"},
+  {nome:"Escritura", img:"img (23).png"},
+  {nome:"Espada", img:"img (24).png"},
+  {nome:"Pergunta", img:"img (25).png"}
+];
+
+let pontuacao = 0;
+
+function falar(texto){
+  let voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "pt-BR";
+  speechSynthesis.speak(voz);
+}
+
+function embaralhar(array){
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function iniciarJogo(){
+
+  const jogo = document.getElementById("jogo");
+  jogo.innerHTML = "";
+
+  let selecionados = embaralhar([...pictogramas]).slice(0,8);
+
+  let nomesMisturados = embaralhar([...selecionados]);
+
+  // Imagens
+  selecionados.forEach(item => {
+
+    let div = document.createElement("div");
+    div.className = "imagem-area";
+
+    let img = document.createElement("img");
+    img.src = item.img;
+    img.className = "imagem";
+    img.draggable = true;
+    img.id = item.nome;
+
+    img.addEventListener("click", () => falar(item.nome));
+
+    img.addEventListener("dragstart", drag);
+
+    div.appendChild(img);
+    jogo.appendChild(div);
+  });
+
+  // Nomes
+  nomesMisturados.forEach(item => {
+
+    let div = document.createElement("div");
+    div.className = "nome-area";
+
+    let drop = document.createElement("div");
+    drop.className = "dropzone";
+    drop.dataset.nome = item.nome;
+    drop.innerHTML = item.nome;
+
+    drop.addEventListener("click", () => falar(item.nome));
+
+    drop.addEventListener("dragover", allowDrop);
+    drop.addEventListener("drop", dropItem);
+
+    div.appendChild(drop);
+    jogo.appendChild(div);
+  });
+}
+
+function drag(ev){
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function allowDrop(ev){
+  ev.preventDefault();
+}
+
+function dropItem(ev){
+
+  ev.preventDefault();
+
+  const nomeImagem = ev.dataTransfer.getData("text");
+  const nomeCerto = ev.target.dataset.nome;
+
+  if(nomeImagem === nomeCerto){
+
+    ev.target.classList.add("correto");
+
+    let img = document.getElementById(nomeImagem);
+
+    ev.target.innerHTML = "";
+    ev.target.appendChild(img);
+
+    img.draggable = false;
+
+    pontuacao += 10;
+
+    falar("Correto");
+
+  }else{
+
+    ev.target.classList.add("errado");
+
+    pontuacao -= 5;
+
+    falar("Errado");
+
+    setTimeout(() => {
+      ev.target.classList.remove("errado");
+    }, 1000);
+  }
+
+  document.getElementById("pontuacao").innerHTML =
+    "Pontuação: " + pontuacao;
+}
+
+function reiniciarJogo(){
+  pontuacao = 0;
+  document.getElementById("pontuacao").innerHTML =
+    "Pontuação: 0";
+  iniciarJogo();
+}
+
+iniciarJogo();
+
+</script>
+
+</body>
+</html>

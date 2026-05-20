@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMA</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1{
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .painel{
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .botao{
+      background-color: white;
+      border: 4px solid #4a90e2;
+      border-radius: 15px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .botao:hover{
+      transform: scale(1.05);
+      background-color: #eef6ff;
+    }
+
+    .botao img{
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .legenda{
+      margin-top: 8px;
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .voltar{
+      margin-top: 30px;
+    }
+
+    .voltar a{
+      text-decoration: none;
+      background-color: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .voltar a:hover{
+      background-color: #218838;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>TEMA</h1>
+
+<div class="painel">
+
+  <button class="botao" onclick="falar('Homem')">
+    <img src="img (1).png" alt="Homem">
+    <div class="legenda">Homem</div>
+  </button>
+
+  <button class="botao" onclick="falar('Bíblia')">
+    <img src="img (2).png" alt="Bíblia">
+    <div class="legenda">Bíblia</div>
+  </button>
+
+  <button class="botao" onclick="falar('Mandamentos')">
+    <img src="img (3).png" alt="Mandamentos">
+    <div class="legenda">Mandamentos</div>
+  </button>
+
+  <button class="botao" onclick="falar('Portão')">
+    <img src="img (4).png" alt="Portão">
+    <div class="legenda">Portão</div>
+  </button>
+
+  <button class="botao" onclick="falar('Púlpito')">
+    <img src="img (5).png" alt="Púlpito">
+    <div class="legenda">Púlpito</div>
+  </button>
+
+  <button class="botao" onclick="falar('Pastor')">
+    <img src="img (6).png" alt="Pastor">
+    <div class="legenda">Pastor</div>
+  </button>
+
+  <button class="botao" onclick="falar('Pessoa')">
+    <img src="img (7).png" alt="Pessoa">
+    <div class="legenda">Pessoa</div>
+  </button>
+
+  <button class="botao" onclick="falar('Batismo')">
+    <img src="img (8).png" alt="Batismo">
+    <div class="legenda">Batismo</div>
+  </button>
+
+  <button class="botao" onclick="falar('Cálice')">
+    <img src="img (9).png" alt="Cálice">
+    <div class="legenda">Cálice</div>
+  </button>
+
+  <button class="botao" onclick="falar('Proibido')">
+    <img src="img (10).png" alt="Proibido">
+    <div class="legenda">Proibido</div>
+  </button>
+
+  <button class="botao" onclick="falar('Papa')">
+    <img src="img (11).png" alt="Papa">
+    <div class="legenda">Papa</div>
+  </button>
+
+  <button class="botao" onclick="falar('Pergaminho')">
+    <img src="img (12).png" alt="Pergaminho">
+    <div class="legenda">Pergaminho</div>
+  </button>
+
+  <button class="botao" onclick="falar('Igreja')">
+    <img src="img (13).png" alt="Igreja">
+    <div class="legenda">Igreja</div>
+  </button>
+
+  <button class="botao" onclick="falar('Livro')">
+    <img src="img (14).png" alt="Livro">
+    <div class="legenda">Livro</div>
+  </button>
+
+  <button class="botao" onclick="falar('Comunidade')">
+    <img src="img (15).png" alt="Comunidade">
+    <div class="legenda">Comunidade</div>
+  </button>
+
+  <button class="botao" onclick="falar('Oração')">
+    <img src="img (16).png" alt="Oração">
+    <div class="legenda">Oração</div>
+  </button>
+
+  <button class="botao" onclick="falar('Coração')">
+    <img src="img (17).png" alt="Coração">
+    <div class="legenda">Coração</div>
+  </button>
+
+  <button class="botao" onclick="falar('Escudo')">
+    <img src="img (18).png" alt="Escudo">
+    <div class="legenda">Escudo</div>
+  </button>
+
+  <button class="botao" onclick="falar('Templo')">
+    <img src="img (19).png" alt="Templo">
+    <div class="legenda">Templo</div>
+  </button>
+
+  <button class="botao" onclick="falar('Castelo')">
+    <img src="img (20).png" alt="Castelo">
+    <div class="legenda">Castelo</div>
+  </button>
+
+  <button class="botao" onclick="falar('Coroa')">
+    <img src="img (21).png" alt="Coroa">
+    <div class="legenda">Coroa</div>
+  </button>
+
+  <button class="botao" onclick="falar('Pregador')">
+    <img src="img (22).png" alt="Pregador">
+    <div class="legenda">Pregador</div>
+  </button>
+
+  <button class="botao" onclick="falar('Escritura')">
+    <img src="img (23).png" alt="Escritura">
+    <div class="legenda">Escritura</div>
+  </button>
+
+  <button class="botao" onclick="falar('Espada')">
+    <img src="img (24).png" alt="Espada">
+    <div class="legenda">Espada</div>
+  </button>
+
+  <button class="botao" onclick="falar('Pergunta')">
+    <img src="img (25).png" alt="Pergunta">
+    <div class="legenda">Pergunta</div>
+  </button>
+
+</div>
+
+<div class="voltar">
+  <a href="index.html">Voltar para Index</a>
+</div>
+
+<script>
+  function falar(texto){
+    let voz = new SpeechSynthesisUtterance(texto);
+    voz.lang = "pt-BR";
+    speechSynthesis.speak(voz);
+  }
+</script>
+
+</body>
+</html>
